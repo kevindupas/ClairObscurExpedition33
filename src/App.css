@@ -1,0 +1,69 @@
+.scene-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 900px;
+  max-height: 900px;
+}
+
+.character {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  pointer-events: none;
+  filter: brightness(0.95) contrast(1.1);
+}
+
+.logo {
+  position: absolute;
+  top: 8%;
+  left: 11%;
+  width: 78%;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: logoFloat 5s ease-in-out infinite alternate;
+}
+
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0);
+    filter: drop-shadow(0 0 8px rgba(180, 20, 30, 0.2));
+  }
+  100% {
+    transform: translateY(-5px);
+    filter: drop-shadow(0 0 22px rgba(220, 30, 40, 0.55));
+  }
+}
+
+#three-back,
+#three-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+}
+
+#three-back {
+  z-index: 1;
+  filter: blur(2px) brightness(0.7);
+}
+
+#three-front {
+  z-index: 3;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
